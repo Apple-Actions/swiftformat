@@ -23545,7 +23545,7 @@ function releaseAsset({ platform: platform2, arch: arch3 }) {
     if (arch3 === "arm64") {
       return {
         archive: "swiftformat_linux_aarch64.zip",
-        binaryName: "swiftformat_linux"
+        binaryName: "swiftformat_linux_aarch64"
       };
     }
     if (arch3 === "x64") {

@@ -27,7 +27,7 @@ export function releaseAsset({platform, arch}: PlatformArch): ReleaseAsset {
     if (arch === 'arm64') {
       return {
         archive: 'swiftformat_linux_aarch64.zip',
-        binaryName: 'swiftformat_linux'
+        binaryName: 'swiftformat_linux_aarch64'
       }
     }
     if (arch === 'x64') {

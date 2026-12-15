@@ -67,8 +67,14 @@ jobs:
             || { echo "::error::Expected a missing version-file failure message"; exit 1; }
 
   smoke:
-    name: smoke
-    runs-on: ubuntu-24.04
+    name: smoke (${{ matrix.runner }})
+    strategy:
+      fail-fast: false
+      matrix:
+        # The arm runner downloads the real aarch64 release asset, proving
+        # its archive name and the binary name inside it.
+        runner: [ubuntu-24.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.runner }}
 
     steps:
       - name: Checkout Code
