@@ -16,7 +16,7 @@ describe('releaseAsset', () => {
     })
     expect(releaseAsset({platform: 'linux', arch: 'arm64'})).toEqual({
       archive: 'swiftformat_linux_aarch64.zip',
-      binaryName: 'swiftformat_linux'
+      binaryName: 'swiftformat_linux_aarch64'
     })
   })
 
