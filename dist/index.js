@@ -23715,11 +23715,7 @@ async function main() {
       args.push("--exclude", excludes.join(","));
     }
   }
-  if (path5) {
-    args.push(path5);
-  } else if (!args.some((arg) => !arg.startsWith("-"))) {
-    args.push(".");
-  }
+  args.push(path5 || ".");
   info(`Running: ${swiftformatPath} ${args.join(" ")}`);
   await exec(swiftformatPath, args, { cwd: workspace });
   setOutput("version", version);
