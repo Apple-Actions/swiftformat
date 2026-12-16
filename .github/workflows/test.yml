@@ -73,7 +73,7 @@ jobs:
       matrix:
         # The arm runner downloads the real aarch64 release asset, proving
         # its archive name and the binary name inside it.
-        runner: [ubuntu-24.04, ubuntu-24.04-arm, macos-15]
+        runner: [ubuntu-24.04, ubuntu-24.04-arm, macos-26]
     runs-on: ${{ matrix.runner }}
     # A run with nothing to lint used to wait on stdin until the 6-hour limit.
     timeout-minutes: 10
