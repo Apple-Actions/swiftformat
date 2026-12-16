@@ -68,11 +68,10 @@ async function main(): Promise<void> {
     }
   }
 
-  if (path) {
-    args.push(path)
-  } else if (!args.some(arg => !arg.startsWith('-'))) {
-    args.push('.')
-  }
+  // Always name what to lint. With no path, swiftformat reads code from
+  // stdin: on macOS runners stdin is empty, so it printed usage and passed
+  // without linting; on Linux stdin stays open and the step hung.
+  args.push(path || '.')
 
   info(`Running: ${swiftformatPath} ${args.join(' ')}`)
   await exec(swiftformatPath, args, {cwd: workspace})

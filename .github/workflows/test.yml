@@ -73,8 +73,10 @@ jobs:
       matrix:
         # The arm runner downloads the real aarch64 release asset, proving
         # its archive name and the binary name inside it.
-        runner: [ubuntu-24.04, ubuntu-24.04-arm]
+        runner: [ubuntu-24.04, ubuntu-24.04-arm, macos-26]
     runs-on: ${{ matrix.runner }}
+    # A run with nothing to lint used to wait on stdin until the 6-hour limit.
+    timeout-minutes: 10
 
     steps:
       - name: Checkout Code
@@ -87,3 +89,25 @@ jobs:
         with:
           version: 0.64.4
           path: tests/fixtures
+
+      - name: Run action with no path on a clean workspace
+        uses: ./ # zizmor: ignore[self-repository] actionlint does not support $/ yet
+        with:
+          version: 0.64.4
+
+      - name: Add a misformatted Swift file to the workspace
+        run: printf 'struct Bad{\nlet value:Int\n}\n' > Bad.swift
+
+      - name: Run action with no path on the misformatted workspace
+        id: misformatted
+        continue-on-error: true
+        uses: ./ # zizmor: ignore[self-repository] actionlint does not support $/ yet
+        with:
+          version: 0.64.4
+
+      - name: Expect the misformatted run to fail
+        env:
+          OUTCOME: ${{ steps.misformatted.outcome }}
+        run: |
+          test "$OUTCOME" = failure \
+            || { echo "::error::Expected lint to fail on Bad.swift, got $OUTCOME"; exit 1; }
